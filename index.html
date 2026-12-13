@@ -109,6 +109,7 @@ footer .sign{margin:10px 0}
 <footer>
  <h2 style="color:#111111">Corpus loquitur</h2>
  <div class="sign">Creado y elaborado por ASHLYN BARRERA</div>
+ <p>Proyecto final · Medicina Legal. Material con fines exclusivamente educativos.<br>Fuente de las descripciones: material de clase. La imagen 10 corresponde a una figura bibliográfica: cita la fuente original al presentarla.</p>
 </footer>
 <div id="lb"><img alt=""></div>
 
@@ -129,12 +130,12 @@ const C=[
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");["decubito DORSAL.png","decubito VENTRAL.png","decubito LATERAL.png","posición SEDENTE.png","suspensión COMPLENTA.png","suspensión INCOMPLENTA.png","sumercion COMPLENTA.png","sumerción INCOMPLENTA.png","posicion de LUCHADOR.png","posicion BOXEADOR.jpg","posición FETAL.png","posición GENUPECTORAL.png"].forEach((f,i)=>C[i][9]=f);
 const cats=["Todas",...new Set(C.map(c=>c[1]))];
 $("#filters").innerHTML=cats.map((c,i)=>`<button class="${i?"":"on"}">${c}</button>`).join("");
-function grid(f){$("#grid").innerHTML=C.map((c,i)=>(f=="Todas"||c[1]==f)?`<a class="tile" href="#e${i+1}"><img loading="lazy" src="imagenes/${c[9]}" alt="${c[0]}" onerror="this.style.background='#111111'"><div><small class="mono">EXP. ${pad(i+1)}</small><h3>${c[0]}</h3></div></a>`:"").join("")}
+function grid(f){$("#grid").innerHTML=C.map((c,i)=>(f=="Todas"||c[1]==f)?`<a class="tile" href="#e${i+1}"><img loading="lazy" src="${c[9]}" alt="${c[0]}" onerror="this.style.background='#111111'"><div><small class="mono">EXP. ${pad(i+1)}</small><h3>${c[0]}</h3></div></a>`:"").join("")}
 grid("Todas");
 $("#filters").onclick=e=>{if(e.target.tagName!="BUTTON")return;document.querySelectorAll("#filters button").forEach(b=>b.classList.remove("on"));e.target.classList.add("on");grid(e.target.textContent)};
 $("#casos").innerHTML=C.map((c,i)=>`<article class="exp" id="e${i+1}">
 <div class="head mono"><span>CARPETA DE INVESTIGACIÓN CI-2026/ML-${pad(i+1)}</span><span>${c[2].toUpperCase()}</span></div>
-<div class="body"><div class="fig" onclick="zoom(this)"><img loading="lazy" src="imagenes/${c[9]}" alt="${c[0]}" onerror="this.remove();this.parentNode.insertAdjacentHTML('beforeend','<div class=ph>Coloca la imagen<br><b>imagenes/${c[9]}</b></div>')">${c[3]!="—"?`<span class="evid">${c[3]}</span>`:""}</div>
+<div class="body"><div class="fig" onclick="zoom(this)"><img loading="lazy" src="${c[9]}" alt="${c[0]}" onerror="this.remove();this.parentNode.insertAdjacentHTML('beforeend','<div class=ph>Coloca la imagen<br><b>${c[9]}</b></div>')">${c[3]!="—"?`<span class="evid">${c[3]}</span>`:""}</div>
 <div class="txt"><div class="cat">Expediente ${pad(i+1)} · ${c[1]}</div><h2>${c[0]}</h2>
 <h4>Concepto</h4><p>${c[4]}</p><h4>En qué consiste</h4><p>${c[5]}</p><h4>Lo que muestra la imagen</h4><p>${c[6]}</p>
 <div class="peri"><b>Criterio pericial.</b> ${c[7]}</div></div></div></article>`).join("");
@@ -165,7 +166,7 @@ $("#qbox").innerHTML=`<p class="mono" style="color:#7a5a14">CASO ${tot+1} · <sm
 const resp=$("#resp");resp.focus();
 $("#hint").onclick=()=>{$("#fb").innerHTML=`<p>Pista: pertenece al grupo <b>${C[a][1]}</b> y el lugar fue <b>${C[a][2].toLowerCase()}</b>.</p>`};
 const send=()=>{if(!resp.value.trim())return;tot++;const g=check(a,resp.value);if(g)ok++;$("#score").textContent=`Aciertos: ${ok}/${tot}`;
-$("#fb").innerHTML=`<p class="${g?"gd":"bd"}">${g?"¡Correcto!":"Aún no."} La respuesta es <b>${C[a][0]}</b>.</p><img src="imagenes/${C[a][9]}" alt="${C[a][0]}"><p>${C[a][4]}</p><button id="nx" class="btn">Siguiente caso</button>`;
+$("#fb").innerHTML=`<p class="${g?"gd":"bd"}">${g?"¡Correcto!":"Aún no."} La respuesta es <b>${C[a][0]}</b>.</p><img src="${C[a][9]}" alt="${C[a][0]}"><p>${C[a][4]}</p><button id="nx" class="btn">Siguiente caso</button>`;
 resp.disabled=true;$("#go").disabled=true;$("#hint").disabled=true;$("#nx").onclick=next};
 $("#go").onclick=send;resp.onkeydown=e=>e.key=="Enter"&&send()}
 next();
