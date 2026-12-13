@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corpus Loquitur · Carpeta de investigación sobre posiciones cadavéricas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Special+Elite&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ffffff;--card:#fffdf6;--ink:#111111;--slate:#111111;--sage:#8a9a7b;--ocre:#b8863b;--red:#8c2f2f;--line:#d9cfb8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0;color:var(--slate)}
+.mono{font-family:"Special Elite","Courier New",monospace;letter-spacing:.04em}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--ocre);width:0;z-index:50}
+nav{position:sticky;top:0;z-index:40;background:#111111ef;backdrop-filter:blur(6px);display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 18px;color:#f3ecdc;font-size:14px}
+nav a,nav button{color:#f3ecdc;text-decoration:none;background:none;border:1px solid #f3ecdc55;border-radius:20px;padding:3px 12px;cursor:pointer;font:inherit}
+nav a:hover,nav button:hover{background:var(--ocre);border-color:var(--ocre)}nav b{margin-right:auto;font-family:"Cormorant Garamond",serif;font-size:19px}
+header.cover{min-height:92vh;display:grid;place-items:center;text-align:center;padding:60px 20px;background:#ffffff;color:#111111;position:relative;overflow:hidden}
+header.cover:before{content:"";position:absolute;inset:18px;border:1px solid #b8863b88;pointer-events:none}
+.cover h1{color:#111111;font-size:clamp(46px,9vw,110px);line-height:.95;font-style:italic;letter-spacing:.02em}
+.cover h1 span{color:#c1121f;display:block}
+.cover p{max-width:640px;margin:22px auto;opacity:.92}
+.tag{display:inline-block;border:2px solid var(--ocre);background:linear-gradient(#fbf1d0,#efd99a);color:#7a5a14;font-weight:600;padding:4px 16px;transform:rotate(-3deg);font-size:15px;margin-bottom:26px}
+.btn{display:inline-block;background:var(--ocre);color:#111111;padding:10px 26px;border-radius:2px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px}
+.sign{margin-top:34px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:#111111}
+.sign small{display:block;font:13px "Source Sans 3";letter-spacing:.2em;opacity:.7;margin-top:2px}
+main{max-width:1100px;margin:auto;padding:0 18px}
+section.intro{padding:70px 0 20px}
+.intro h2,.sec-t{font-size:clamp(32px,5vw,50px);margin-bottom:10px}
+.intro p{max-width:760px}
+.warn{background:var(--card);border-left:5px solid var(--sage);padding:12px 18px;margin:20px 0;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.filters button{border:1px solid var(--slate);background:none;color:var(--slate);padding:5px 14px;border-radius:20px;cursor:pointer;font:inherit;font-size:15px}
+.filters button.on{background:var(--slate);color:#f3ecdc}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-bottom:60px}
+.tile{background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:0 2px 0 var(--line);transition:.2s;display:block}
+.tile:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 10px 18px #0002}
+.tile img{width:100%;height:150px;object-fit:cover;display:block;filter:sepia(.25)}
+.tile div{padding:10px 14px}.tile small{color:var(--ocre);font-size:13px}.tile h3{font-size:22px}
+article.exp{background:var(--card);border:1px solid var(--line);margin:0 0 60px;box-shadow:6px 6px 0 #11111118;scroll-margin-top:60px}
+.exp .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 24px;background:var(--slate);color:#f3ecdc;font-size:14px}
+.exp .head span:last-child{color:#e0c389}
+.body{display:grid;grid-template-columns:1.05fr 1fr;gap:0}
+.fig{position:relative;background:#111111;display:grid;place-items:center;min-height:300px;cursor:zoom-in}
+.fig img{width:100%;height:100%;max-height:560px;object-fit:contain;display:block}
+.fig .evid{position:absolute;left:12px;top:12px;background:#e8b923;color:#222;font:700 14px "Special Elite";padding:2px 10px;transform:rotate(-4deg)}
+.fig .ph{color:#e6d9b8;text-align:center;padding:20px;font-size:14px}
+.txt{padding:24px 28px}
+.txt h2{font-size:clamp(30px,4vw,44px);line-height:1.05}
+.cat{color:var(--sage);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.txt h4{margin:16px 0 2px;color:var(--ocre);font:600 13px "Source Sans 3";letter-spacing:.14em;text-transform:uppercase}
+.txt p{margin:0}
+.peri{background:#8c2f2f0e;border:1px dashed var(--red);padding:10px 14px;margin-top:18px;font-size:15px}
+.peri b{color:var(--red)}
+.sc{margin:0 0 70px}
+.q{background:linear-gradient(135deg,#fbf1d0,#efd99a);color:#111111;padding:30px;border-radius:2px;border:1px solid #d9b35f}
+.q h2{color:#111111}.q img{max-height:320px;max-width:100%;display:block;margin:14px auto;border:4px solid #fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opts button{padding:10px;background:#f3ecdc;border:0;cursor:pointer;font:inherit;border-radius:2px}
+.opts button.ok{background:var(--sage);color:#fff}.opts button.bad{background:var(--red);color:#fff}
+#qbox .ans{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}#resp{flex:1;min-width:220px;padding:11px;font:inherit;border:0;border-radius:2px}
+.ans button{padding:10px 18px;border:0;background:var(--ocre);cursor:pointer;font:inherit;font-weight:600;border-radius:2px}.ans button:disabled{opacity:.5}
+.gd{color:#1f6b2a;font-weight:600}.bd{color:#a3121c;font-weight:600}.q .btn{margin-top:6px}
+footer{background:linear-gradient(135deg,#fbf1d0,#efd99a);color:#111111;border-top:1px solid #d9b35f;text-align:center;padding:50px 20px;font-size:14px}
+footer .sign{margin:10px 0}
+#lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:99;cursor:zoom-out;padding:20px}
+#lb.on{display:grid}#lb img{max-width:96vw;max-height:92vh}
+@media(max-width:800px){.body{grid-template-columns:1fr}}
+@media print{nav,#bar,.filters,.q,#lb{display:none}body{background:#fff}article.exp{break-inside:avoid;box-shadow:none}header.cover{min-height:auto;color:#000;background:#fff}.cover h1{color:#000}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><b>Corpus Loquitur</b><a href="#indice">Índice</a><a href="#casos">Expedientes</a><a href="#prueba">Prueba del perito</a><button onclick="print()">Imprimir / PDF</button></nav>
+
+<header class="cover">
+ <div>
+  <div class="tag mono">CARPETA DE INVESTIGACIÓN · MEDICINA LEGAL</div>
+  <h1>Corpus<span>loquitur</span></h1>
+  <p style="font-size:22px;font-family:'Cormorant Garamond',serif;font-style:italic">«El cuerpo habla cuando la persona ya no puede».</p>
+  <p>Doce hallazgos, doce escenas y una misma pregunta: ¿qué nos revela la posición en que un cuerpo es encontrado? Un recorrido didáctico por las posiciones cadavéricas, narrado como carpeta de investigación.</p>
+  <a class="btn" href="#indice">Abrir la carpeta</a>
+  <div class="sign">Elaborado por ASHLYN BARRERA<small>MEDICINA LEGAL · PROYECTO FINAL</small></div>
+ </div>
+</header>
+
+<main>
+<section class="intro" id="indice">
+ <h2>Antes de intervenir: ¿por qué importa la posición?</h2>
+ <p>La <b>posición cadavérica</b> es la forma en que el cuerpo es hallado respecto al plano de apoyo y a sí mismo (tronco, cabeza y extremidades). Se fija en fotografía, croquis y descripción <i>antes</i> de mover el cuerpo, porque orienta sobre las circunstancias del hallazgo: si fue desplazado (las livideces se forman en las zonas declives), si hubo fenómenos cadavéricos que fijaron la postura (rigidez, espasmo) o si el medio (agua, fuego) la modificó.</p>
+ <p>Regla de oro de la pericia: <b>la posición describe, pero por sí sola no demuestra la causa ni el mecanismo de muerte.</b> Eso lo establece la necropsia junto con la investigación.</p>
+ <div class="warn"><b>Aviso didáctico.</b> Las escenas fotografiadas son representaciones con fines de enseñanza (salvo la figura de la actitud pugilística, tomada de material bibliográfico). Los números de carpeta y datos del caso son ficticios.</div>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section id="casos"></section>
+
+<section class="sc" id="prueba">
+ <div class="q">
+  <h2>Prueba del perito</h2>
+  <p>Lee el caso y <b>escribe el nombre de la posición</b> que se describe. <span id="score" class="mono"></span></p>
+  <div id="qbox"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <h2 style="color:#111111">Corpus loquitur</h2>
+ <div class="sign">Creado y elaborado por ASHLYN BARRERA</div>
+</footer>
+<div id="lb"><img alt=""></div>
+
+<script>
+const C=[
+["Decúbito dorsal","Decúbitos","Estacionamiento de concreto","1","Posición supina: el cuerpo descansa sobre la espalda, con la cara hacia arriba.","El plano posterior toca el suelo. Aquí la cabeza se ladea, los brazos se separan del tronco (abducción) y las piernas quedan extendidas y ligeramente abiertas.","Mujer joven sobre piso de concreto, blusa blanca, short gris y calcetines blancos, con indicador 1 y escala métrica en L.","Es la postura de reposo más frecuente y compatible con muchas circunstancias. Verifica que las livideces estén en la espalda: si no, el cuerpo pudo ser movido.","decubito DORSAL.png"],
+["Decúbito ventral","Decúbitos","Estacionamiento de concreto","1","Posición prona: el cuerpo se apoya sobre su cara anterior (pecho y abdomen), boca abajo.","La cabeza gira hacia un lado, el tronco y las piernas quedan alineados y extendidos. Un brazo es visible y el otro queda bajo el cuerpo.","Cuerpo longitudinal sobre concreto, cabeza girada a la izquierda, prenda negra y pantalón deportivo gris, escala métrica junto al cuerpo.","Las livideces esperables son anteriores. Debe documentarse el estado de la vía aérea y del rostro antes de voltear el cuerpo.","decubito VENTRAL.png"],
+["Decúbito lateral","Decúbitos","Terreno baldío con vegetación seca","2","El cuerpo descansa sobre uno de sus costados, derecho o izquierdo.","Tronco ligeramente flexionado, cabeza apoyada de lado, una mano cerca del rostro y piernas semiflexionadas y superpuestas.","Hombre sobre tierra y maleza seca, camiseta oscura, mezclilla azul y botas; indicador 2 y escala a su lado.","Se parece a la posición fetal, pero la flexión es parcial. Distinguir ambas evita errores en la descripción del hallazgo.","decubito LATERAL.png"],
+["Posición sedente","Sedente","Interior de vehículo (asiento del conductor)","1","El cuerpo está sentado, con tronco erguido o inclinado y caderas y rodillas flexionadas.","Cabeza flexionada con el mentón hacia el tórax, una mano sobre el muslo y la otra descendida junto al asiento.","Hombre en el asiento del conductor, camiseta azul oscura y mezclilla; puerta abierta, indicador 1 en el piso del vehículo.","El lugar es parte de la evidencia: posición del asiento, cinturón, puertas y llaves. Las livideces se buscan en zonas declives (piernas y pies).","posición SEDENTE.png"],
+["Suspensión completa","Suspensión","Interior de inmueble (muro liso)","3","El cuerpo no toca el plano de apoyo: todo su peso es sostenido por el punto de sujeción.","Disposición vertical, tronco arqueado hacia atrás, cabeza en hiperextensión, brazos caídos y pies colgando sin tocar el suelo.","Mujer joven con blusa de tirantes blanca y short gris, pies en el aire frente a una pared; indicador 3 y escala sobre el piso.","Se define por la ausencia de contacto con el suelo. Se documenta la altura del apoyo y todo elemento de sujeción antes de retirarlo.","suspensión COMPLENTA.png"],
+["Suspensión incompleta","Suspensión","Interior de inmueble (muro liso)","5","Una parte del cuerpo conserva contacto con el suelo; el peso se sostiene solo parcialmente.","Posición casi vertical con rodillas flexionadas y ambos pies apoyados, cabeza en hiperextensión y brazos relajados.","Mujer joven con camiseta azul oscura, short gris y tenis blancos; los pies tocan el piso; indicador 5 y escala.","La suspensión incompleta no descarta por sí misma el mecanismo; se confirma con los hallazgos de la necropsia y de la escena.","suspensión INCOMPLENTA.png"],
+["Sumersión completa","Medio líquido","Alberca","3","Todo el cuerpo se encuentra por debajo de la superficie del agua.","Cuerpo longitudinal cerca de la superficie, extremidades extendidas y cabello disperso en el agua, sin apoyo visible en el fondo.","Persona con camiseta oscura y short negro en una alberca; indicador 3 en el borde. La fotografía muestra al cuerpo visto desde arriba.","La orientación (ventral o dorsal) debe verificarse en la escena. La sumersión no prueba ahogamiento: eso lo define la necropsia.","sumercion COMPLENTA.png"],
+["Sumersión incompleta","Medio líquido","Cauce natural con vegetación","—","Una parte del cuerpo sobresale del agua y el resto permanece sumergido.","Posición oblicua a la orilla, decúbito ventral, espalda parcialmente fuera del agua, un brazo extendido y piernas sumergidas.","Persona con camiseta blanca y pantalón oscuro entre piedras y vegetación de la orilla.","Hay que registrar el nivel del agua, la corriente y la distancia a la orilla, y recuperar el cuerpo con fijación previa.","sumerción INCOMPLENTA.png"],
+["Posición de luchador","Medio líquido","Cuerpo de agua natural junto a muelle","—","Postura descrita en cuerpos hallados en medio líquido, con brazos y piernas separados y semiflexionados.","Tronco horizontal cerca de la superficie, cabeza girada, codos flexionados y miembros inferiores separados y asimétricos.","Persona con prenda oscura y short negro, flotando cerca de una estructura de madera y vegetación.","Describe cómo se dispone el cuerpo en el agua, no cómo murió. Es un dato de apoyo, nunca una conclusión.","posicion de LUCHADOR.png"],
+["Actitud pugilística (boxeador)","Térmica","Mesa de necropsia","—","Postura de flexión de brazos y piernas que se observa en cadáveres sometidos a calor intenso.","El calor retrae y coagula los músculos; como los flexores dominan, los codos y rodillas se doblan y los antebrazos se acercan al tronco, como en guardia de boxeo.","Cadáver carbonizado en decúbito dorsal sobre una superficie metálica, con brazos flexionados y cambios en piel por exposición térmica.","Es un fenómeno postmortem: no indica que la persona estuviera viva ni que se defendiera. Aparece en cualquier cuerpo expuesto al fuego.","posicion BOXEADOR.jpg"],
+["Posición fetal","Flexión","Terreno natural junto a un muro","2","Flexión generalizada, en decúbito lateral, con muslos hacia el abdomen y manos frente al rostro.","Tronco enrollado hacia adelante, caderas y rodillas muy flexionadas, codos flexionados y cabeza inclinada hacia los brazos.","Mujer joven en tierra compactada, blusa de tirantes blanca, short gris y tenis; indicador 2 y escala sobre el suelo.","Puede ser postura de protección, frío o reposo. Registra el entorno y las manchas de la ropa y no infieras la causa solo por la postura.","posición FETAL.png"],
+["Posición genupectoral","Flexión","Paraje rural con cerca de alambre","1","Posición «rodillas-pecho»: el cuerpo se apoya en rodillas y tórax, con la pelvis elevada.","Flexión anterior marcada, cabeza hacia abajo cerca del suelo, antebrazos apoyados y piernas flexionadas hacia atrás.","Persona con camiseta blanca y mezclilla azul, escena nocturna, con cerca de alambre y escala sobre el terreno.","Es una postura poco común en reposo, por lo que su fijación fotográfica detallada es esencial para el análisis posterior.","posición GENUPECTORAL.png"]];
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");["decubito DORSAL.png","decubito VENTRAL.png","decubito LATERAL.png","posición SEDENTE.png","suspensión COMPLENTA.png","suspensión INCOMPLENTA.png","sumercion COMPLENTA.png","sumerción INCOMPLENTA.png","posicion de LUCHADOR.png","posicion BOXEADOR.jpg","posición FETAL.png","posición GENUPECTORAL.png"].forEach((f,i)=>C[i][9]=f);
+const cats=["Todas",...new Set(C.map(c=>c[1]))];
+$("#filters").innerHTML=cats.map((c,i)=>`<button class="${i?"":"on"}">${c}</button>`).join("");
+function grid(f){$("#grid").innerHTML=C.map((c,i)=>(f=="Todas"||c[1]==f)?`<a class="tile" href="#e${i+1}"><img loading="lazy" src="imagenes/${c[9]}" alt="${c[0]}" onerror="this.style.background='#111111'"><div><small class="mono">EXP. ${pad(i+1)}</small><h3>${c[0]}</h3></div></a>`:"").join("")}
+grid("Todas");
+$("#filters").onclick=e=>{if(e.target.tagName!="BUTTON")return;document.querySelectorAll("#filters button").forEach(b=>b.classList.remove("on"));e.target.classList.add("on");grid(e.target.textContent)};
+$("#casos").innerHTML=C.map((c,i)=>`<article class="exp" id="e${i+1}">
+<div class="head mono"><span>CARPETA DE INVESTIGACIÓN CI-2026/ML-${pad(i+1)}</span><span>${c[2].toUpperCase()}</span></div>
+<div class="body"><div class="fig" onclick="zoom(this)"><img loading="lazy" src="imagenes/${c[9]}" alt="${c[0]}" onerror="this.remove();this.parentNode.insertAdjacentHTML('beforeend','<div class=ph>Coloca la imagen<br><b>imagenes/${c[9]}</b></div>')">${c[3]!="—"?`<span class="evid">${c[3]}</span>`:""}</div>
+<div class="txt"><div class="cat">Expediente ${pad(i+1)} · ${c[1]}</div><h2>${c[0]}</h2>
+<h4>Concepto</h4><p>${c[4]}</p><h4>En qué consiste</h4><p>${c[5]}</p><h4>Lo que muestra la imagen</h4><p>${c[6]}</p>
+<div class="peri"><b>Criterio pericial.</b> ${c[7]}</div></div></div></article>`).join("");
+function zoom(el){const i=el.querySelector("img");if(!i)return;$("#lb img").src=i.src;$("#lb").classList.add("on")}
+$("#lb").onclick=()=>$("#lb").classList.remove("on");
+addEventListener("keydown",e=>e.key=="Escape"&&$("#lb").classList.remove("on"));
+addEventListener("scroll",()=>{const h=document.documentElement;$("#bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"});
+const N=[
+"Nota de prensa: personal de seguridad de un estacionamiento reporta a una joven sin signos vitales. El perito consigna que el plano posterior del cuerpo descansa sobre el piso y la región anterior queda expuesta hacia arriba, con los miembros superiores separados del tronco y los inferiores extendidos. Las livideces se concentran en espalda y glúteos, coherentes con esa disposición.",
+"En una bodega abandonada se localiza a un hombre con el rostro hacia el suelo; la cabeza rota a un costado y deja libres nariz y boca. El médico legista anota que la cara anterior del tronco hace contacto con el plano de apoyo y que las livideces aparecen en el pecho, el abdomen y la cara anterior de los muslos.",
+"Un campesino avisa de un cuerpo entre maleza seca en un terreno baldío. El perito describe que reposa sobre su costado derecho, con hombro y cadera apoyados, un brazo sobre el tórax y las rodillas semiflexionadas, sin llegar a plegarse sobre el abdomen. Las livideces se marcan en el flanco que toca la tierra.",
+"Una patrulla encuentra un auto detenido junto a una carretera, con el motor apagado. El conductor permanece dentro, con la espalda sobre el respaldo y el mentón hacia el pecho; caderas y rodillas forman un ángulo cercano a 90°. El perito observa livideces en piernas y pies y rigidez que mantiene fijo el tronco en esa postura.",
+"En el interior de una vivienda se halla a una persona en vertical, sin ningún punto de contacto con el piso: los pies quedan a varios centímetros del suelo y todo el peso corporal lo soporta un punto de sujeción superior. El perito registra la distancia entre los pies y el piso, y livideces en la parte distal de las piernas.",
+"En un cuarto interior se encuentra a una persona casi de pie, con las rodillas flexionadas y la planta de los pies tocando el suelo. Aunque el piso soporta parte del peso, el resto del cuerpo pende de un punto de sujeción superior. El perito recuerda que esta condición no exige que el cuerpo quede en el aire.",
+"Al amanecer, el personal de una alberca residencial localiza un cuerpo cerca del fondo, sin ninguna región fuera del agua. La ropa está adherida, el cabello flota disperso y los brazos quedan extendidos a los lados. El perito explica que el hallazgo se clasifica por el grado en que el medio líquido cubre al cuerpo.",
+"Unos pescadores avisan de un cuerpo en un arroyo de poca profundidad. La cabeza y las piernas están bajo la superficie, mientras la espalda y parte de un brazo sobresalen, apoyadas en piedras de la orilla. El perito anota que el nivel del agua y la corriente explican que solo una porción quede emergida.",
+"En una presa, junto a un embarcadero, se avista un cuerpo flotando en horizontal, con la cara hacia el agua. Los codos están flexionados y separados del tronco y las piernas separadas y algo flexionadas, una postura que la bibliografía asocia con un deportista de contacto. El perito aclara que describe cómo se dispone el cuerpo en el agua, no cómo murió.",
+"Tras el incendio de una bodega, el servicio forense recibe un cadáver carbonizado. Los codos están flexionados, los antebrazos elevados hacia el tórax y las rodillas semiflexionadas. El perito explica que el calor intenso coagula las proteínas y retrae los músculos, y que al dominar los flexores el cuerpo adopta esa postura sin que implique que la persona estuviera viva.",
+"En un predio abandonado se localiza a una joven recostada sobre un costado, con el tronco inclinado hacia adelante, los muslos pegados al abdomen, las rodillas muy dobladas y las manos junto al rostro. La noche fue fría. El perito aclara que la flexión generalizada es una postura de protección o reposo y que, por sí sola, no revela la causa de muerte.",
+"De madrugada, vecinos reportan a una persona junto a una cerca de alambre en un paraje rural. El cuerpo se apoya en las rodillas y en la cara anterior del tórax, la pelvis queda elevada, la cabeza cerca de la tierra y los antebrazos sobre el suelo, como quien se inclina hacia adelante. El perito subraya que es una postura infrecuente y exige fijación fotográfica detallada."];
+// [palabras aceptadas (alguna), palabras obligatorias (todas), palabras prohibidas (ninguna)]
+const K=[[["dorsal","supin"],[],["ventral","lateral"]],[["ventral","prono"],[],["dorsal"]],[["lateral"],[],[]],[["sedente","sentad"],[],[]],[["suspens","completa"],["completa"],["incompleta"]],[["suspens","incompleta"],["incompleta"],[]],[["sumer","completa"],["completa"],["incompleta"]],[["sumer","incompleta"],["incompleta"],[]],[["luchador"],[],[]],[["boxeador","pugil"],[],[]],[["fetal"],[],[]],[["genupect","rodillas"],[],[]]];
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z ]/g," ");
+function check(a,t){t=norm(t);const [any,must,none]=K[a];return any.some(w=>t.includes(w))&&must.every(w=>t.includes(w))&&!none.some(w=>t.includes(w))}
+let ok=0,tot=0,order=[];
+function next(){if(!order.length)order=[...C.keys()].sort(()=>Math.random()-.5);const a=order.pop();
+$("#qbox").innerHTML=`<p class="mono" style="color:#7a5a14">CASO ${tot+1} · <small>Caso ilustrativo al estilo de reportes de prensa y fiscalías; no corresponde a una persona real.</small></p><p style="font-size:19px">${N[a]}</p><div class="ans"><input id="resp" placeholder="Escribe aquí el nombre de la posición…" autocomplete="off"><button id="go">Responder</button><button id="hint">Pista</button></div><div id="fb"></div>`;
+const resp=$("#resp");resp.focus();
+$("#hint").onclick=()=>{$("#fb").innerHTML=`<p>Pista: pertenece al grupo <b>${C[a][1]}</b> y el lugar fue <b>${C[a][2].toLowerCase()}</b>.</p>`};
+const send=()=>{if(!resp.value.trim())return;tot++;const g=check(a,resp.value);if(g)ok++;$("#score").textContent=`Aciertos: ${ok}/${tot}`;
+$("#fb").innerHTML=`<p class="${g?"gd":"bd"}">${g?"¡Correcto!":"Aún no."} La respuesta es <b>${C[a][0]}</b>.</p><img src="imagenes/${C[a][9]}" alt="${C[a][0]}"><p>${C[a][4]}</p><button id="nx" class="btn">Siguiente caso</button>`;
+resp.disabled=true;$("#go").disabled=true;$("#hint").disabled=true;$("#nx").onclick=next};
+$("#go").onclick=send;resp.onkeydown=e=>e.key=="Enter"&&send()}
+next();
+</script>
+</body>
+</html>
